@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ProdWave Marketing & IT Solutions — digital marketing, social media marketing, website design, graphic design and IT solutions.">
+  <title>ProdWave | Marketing & IT Solutions</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --ink: #151923;
+      --muted: #687080;
+      --line: #e7e9ee;
+      --accent: #6758e8;
+      --accent-dark: #5143d0;
+      --soft: #eeecff;
+      --radius: 20px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .nav-shell {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(247,248,250,.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(231,233,238,.8);
+    }
+    nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.7px; font-size: 1.2rem; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px;
+      color: white; background: var(--accent); font-size: 1rem; font-weight: 900;
+    }
+    .brand small { display: block; margin-top: -5px; color: var(--muted); font-size: .62rem; font-weight: 600; letter-spacing: .08em; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #555d6b; font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 19px; border: 1px solid transparent; border-radius: 999px;
+      background: var(--accent); color: white; font-weight: 700; font-size: .92rem;
+      transition: .2s ease; cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .btn.secondary { background: white; color: var(--ink); border-color: var(--line); }
+    .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; border-radius: 12px; padding: 9px 12px; }
+    .hero { padding: 92px 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: 58px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 800; font-size: .76rem; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 22px; height: 2px; background: currentColor; }
+    h1 { max-width: 690px; margin: 18px 0; font-size: clamp(2.8rem, 6vw, 5.25rem); line-height: 1.02; letter-spacing: -.065em; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 550px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-note { margin-top: 22px; color: #858b98; font-size: .82rem; }
+    .visual {
+      position: relative; min-height: 420px; display: grid; place-items: center;
+      border: 1px solid #e8e6fb; border-radius: 32px; overflow: hidden;
+      background: radial-gradient(circle at 70% 25%, #e2deff 0, transparent 38%), linear-gradient(145deg,#f0efff,#fff 65%);
+    }
+    .visual:before, .visual:after { content: ""; position: absolute; border: 1px solid #d8d3ff; border-radius: 50%; }
+    .visual:before { width: 330px; height: 330px; }
+    .visual:after { width: 245px; height: 245px; }
+    .orbit-card {
+      position: absolute; z-index: 2; width: 225px; padding: 22px; border: 1px solid rgba(255,255,255,.9);
+      border-radius: 22px; background: rgba(255,255,255,.88); box-shadow: 0 22px 65px rgba(54,47,120,.12);
+      transform: rotate(-5deg);
+    }
+    .orbit-card .label { color: var(--muted); font-size: .75rem; }
+    .orbit-card strong { display: block; margin: 7px 0 13px; font-size: 1.65rem; letter-spacing: -.05em; }
+    .bars { display: flex; align-items: end; gap: 7px; height: 65px; }
+    .bars i { display: block; flex: 1; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg,#9187ff,#6556e7); }
+    .bars i:nth-child(1){height:35%}.bars i:nth-child(2){height:55%}.bars i:nth-child(3){height:44%}.bars i:nth-child(4){height:75%}.bars i:nth-child(5){height:62%}.bars i:nth-child(6){height:100%}
+    .float-tag { position: absolute; z-index: 3; padding: 12px 16px; border-radius: 14px; background: white; box-shadow: 0 12px 35px #332b6818; font-size: .85rem; font-weight: 700; }
+    .tag-one { top: 72px; right: 28px; transform: rotate(5deg); }
+    .tag-two { bottom: 68px; left: 22px; transform: rotate(-5deg); }
+    .dot { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #35bd8a; }
+    section { padding: 82px 0; }
+    .section-head { max-width: 650px; margin-bottom: 38px; }
+    .section-head h2 { margin: 10px 0 12px; font-size: clamp(2rem,4vw,3.1rem); line-height: 1.1; letter-spacing: -.055em; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .service {
+      min-height: 225px; padding: 27px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+      transition: .22s ease;
+    }
+    .service:hover { transform: translateY(-5px); border-color: #d4d0ff; box-shadow: 0 18px 40px rgba(35,31,85,.06); }
+    .icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--soft); color: var(--accent); font-size: 1.25rem; }
+    .service h3 { margin: 20px 0 7px; font-size: 1.12rem; letter-spacing: -.02em; }
+    .service p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .about { background: #171a25; color: white; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
+    .about .eyebrow { color: #aaa2ff; }
+    .about h2 { margin: 12px 0 18px; font-size: clamp(2.2rem,4vw,3.5rem); line-height: 1.08; letter-spacing: -.055em; }
+    .about p { color: #b5bac7; }
+    .about-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .about-stat { padding: 24px; border: 1px solid #353947; border-radius: 18px; background: #202431; }
+    .about-stat strong { display: block; color: #c5c0ff; font-size: 1.8rem; letter-spacing: -.05em; }
+    .about-stat span { color: #b5bac7; font-size: .88rem; }
+    .process-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .step { padding-top: 18px; border-top: 1px solid var(--line); }
+    .step-num { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .12em; }
+    .step h3 { margin: 10px 0 6px; }
+    .step p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .work-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+    .work-card { min-height: 230px; display: flex; flex-direction: column; justify-content: end; padding: 28px; border-radius: var(--radius); overflow: hidden; background: linear-gradient(135deg,#e9e6ff,#d8d3ff); }
+    .work-card:nth-child(2) { background: linear-gradient(135deg,#e4f4f0,#c8e9df); }
+    .work-card:nth-child(3) { grid-column: 1 / -1; min-height: 180px; background: linear-gradient(135deg,#f5ebdf,#f1d8c1); }
+    .work-card span { color: #6559b7; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .work-card h3 { margin: 7px 0 0; font-size: 1.45rem; letter-spacing: -.04em; }
+    .work-card p { max-width: 480px; margin: 5px 0 0; color: #596070; font-size: .92rem; }
+    .contact { padding-bottom: 96px; }
+    .contact-box { display: grid; grid-template-columns: 1fr .9fr; gap: 45px; padding: 42px; border-radius: 28px; background: white; border: 1px solid var(--line); }
+    .contact-box h2 { margin: 10px 0; font-size: clamp(2rem,4vw,3rem); line-height: 1.08; letter-spacing: -.055em; }
+    .contact-box p { color: var(--muted); }
+    .contact-links { display: grid; align-content: center; gap: 12px; }
+    .contact-link { padding: 15px 17px; border: 1px solid var(--line); border-radius: 14px; }
+    .contact-link small { display: block; color: var(--muted); font-size: .76rem; }
+    .contact-link strong { overflow-wrap: anywhere; }
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 800px) {
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 20px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-block; }
+      nav > .btn { display: none; }
+      .hero { padding: 65px 0 50px; }
+      .hero-grid, .about-grid, .contact-box { grid-template-columns: 1fr; gap: 35px; }
+      .visual { min-height: 350px; }
+      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .about-grid { gap: 25px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      nav { height: 68px; }
+      .nav-links { top: 68px; }
+      .hero { padding-top: 52px; }
+      h1 { font-size: clamp(2.65rem,14vw,4rem); }
+      .visual { min-height: 310px; }
+      .orbit-card { width: 190px; padding: 17px; }
+      .tag-one { right: 10px; top: 42px; }
+      .tag-two { left: 10px; bottom: 40px; }
+      section { padding: 62px 0; }
+      .services-grid, .process-grid, .work-grid { grid-template-columns: 1fr; }
+      .work-card:nth-child(3) { grid-column: auto; }
+      .about-panel { gap: 9px; }
+      .about-stat { padding: 18px; }
+      .contact-box { padding: 25px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-shell">
+    <div class="wrap">
+      <nav aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="ProdWave home">
+          <span class="brand-mark">P</span>
+          <span>prodwave<small>MARKETING & IT SOLUTIONS</small></span>
+        </a>
+        <div class="nav-links" id="navLinks">
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#work">Our work</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a class="btn" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Ideas into impact</div>
+          <h1>Make your next move <span>matter.</span></h1>
+          <p class="hero-copy">Creative marketing and practical IT solutions to help your business look professional, reach more people, and stand out online.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+            <a class="btn secondary" href="#services">Explore services</a>
+          </div>
+          <div class="hero-note">Marketing that connects. Design that stands out.</div>
+        </div>
+        <div class="visual reveal" aria-label="Abstract digital growth illustration">
+          <div class="orbit-card">
+            <span class="label">Digital growth</span>
+            <strong>Think forward.</strong>
+            <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="float-tag tag-one">✦ Strategy meets creativity</div>
+          <div class="float-tag tag-two"><span class="dot"></span>Built for what's next</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">What we do</div>
+          <h2>One partner. Two powerful disciplines.</h2>
+          <p>Explore our services for building a clear, consistent, and professional presence for your business.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service reveal"><div class="icon">↗</div><h3>Digital Marketing</h3><p>Promote your business online and connect with the audience that matters.</p></article>
+          <article class="service reveal"><div class="icon">◎</div><h3>Social Media Marketing</h3><p>Creative social media content and promotions to showcase your brand.</p></article>
+          <article class="service reveal"><div class="icon">⌕</div><h3>SEO Services</h3><p>Improve your website's visibility and help people discover your business.</p></article>
+          <article class="service reveal"><div class="icon">▣</div><h3>Website Design</h3><p>Modern, responsive websites that present your business clearly.</p></article>
+          <article class="service reveal"><div class="icon">✦</div><h3>Graphic Design</h3><p>Eye-catching creatives for social media, promotions, and business branding.</p></article>
+          <article class="service reveal"><div class="icon">⌘</div><h3>IT Solutions</h3><p>Practical digital and technology solutions to support your business needs.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div class="reveal">
+          <div class="eyebrow">A little about us</div>
+          <h2>Your brand deserves to be seen.</h2>
+        </div>
+        <div class="reveal">
+          <p>ProdWave Marketing & IT Solutions helps businesses present themselves professionally and build their presence online. We offer marketing, creative design, website design, and IT solutions in one place.</p>
+          <p>Our focus is simple: understand what your business needs and showcase it with clear ideas and thoughtful design.</p>
+          <div class="about-panel">
+            <div class="about-stat"><strong>Marketing</strong><span>Promote your business and services</span></div>
+            <div class="about-stat"><strong>Creative</strong><span>Build a consistent brand identity</span></div>
+            <div class="about-stat"><strong>Web</strong><span>Showcase your business online</span></div>
+            <div class="about-stat"><strong>IT</strong><span>Explore practical digital solutions</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Why ProdWave</div>
+          <h2>Everything your brand needs to show up well.</h2>
+          <p>A straightforward approach to marketing, design, websites, and IT solutions.</p>
+        </div>
+        <div class="process-grid">
+          <article class="step reveal"><div class="step-num">01</div><h3>Creative approach</h3><p>Fresh ideas and clean visuals that help your business make a strong impression.</p></article>
+          <article class="step reveal"><div class="step-num">02</div><h3>Services in one place</h3><p>Marketing, design, website creation, and IT solutions under one roof.</p></article>
+          <article class="step reveal"><div class="step-num">03</div><h3>Made for your brand</h3><p>Content and digital solutions shaped around your business identity.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">What we can create</div>
+          <h2>A clear and consistent look across your digital presence.</h2>
+          <p>A showcase of the creative and digital services available through ProdWave.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card reveal"><span>Marketing</span><h3>Social media creatives</h3><p>Promotional designs and content to present your business across social platforms.</p></article>
+          <article class="work-card reveal"><span>Technology</span><h3>Website design</h3><p>Clean and responsive website layouts to introduce your brand and services.</p></article>
+          <article class="work-card reveal"><span>Business enablement</span><h3>Branding and promotional design</h3><p>Visual identity and marketing materials that help your business look consistent.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-box reveal">
+          <div>
+            <div class="eyebrow">Let's build something</div>
+            <h2>Your next chapter starts with a conversation.</h2>
+            <p>Tell us what you're working on. We'll help you explore a practical way forward.</p>
+            <a class="btn" id="emailCta" href="mailto:your-email@example.com?subject=Project%20enquiry">Get in touch <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="contact-links">
+            <!-- Update the email address and WhatsApp link with your official business contact details. -->
+            <a class="contact-link" href="mailto:your-email@example.com"><small>Email</small><strong>your-email@example.com</strong></a>
+            <a class="contact-link" href="https://wa.me/" target="_blank" rel="noopener"><small>WhatsApp</small><strong>Add your WhatsApp number</strong></a>
+            <div class="contact-link"><small>Business</small><strong>ProdWave Marketing & IT Solutions</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> ProdWave Marketing & IT Solutions. All rights reserved.</span>
+      <span>Made for what's next.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
