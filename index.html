@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ProdWave Marketing & IT Solutions — digital marketing, social media marketing, website design, graphic design and IT solutions.">
-  <title>ProdWave | Marketing & IT Solutions</title>
+  <meta name="description" content="ProdWave Marketing & IT Solutions — digital marketing, social media marketing, website design, graphic design, HR services & compliances, and IT solutions.">
+  <title>ProdWave | Marketing, HR & IT Solutions</title>
   <style>
     :root {
       --bg: #f7f8fa;
@@ -49,7 +49,7 @@
       color: white; background: var(--accent); font-size: 1rem; font-weight: 900;
     }
     .brand small { display: block; margin-top: -5px; color: var(--muted); font-size: .62rem; font-weight: 600; letter-spacing: .08em; }
-    .nav-links { display: flex; align-items: center; gap: 28px; color: #555d6b; font-size: .92rem; }
+    .nav-links { display: flex; align-items: center; gap: 22px; color: #555d6b; font-size: .9rem; }
     .nav-links a:hover { color: var(--accent); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -126,6 +126,62 @@
     .work-card span { color: #6559b7; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
     .work-card h3 { margin: 7px 0 0; font-size: 1.45rem; letter-spacing: -.04em; }
     .work-card p { max-width: 480px; margin: 5px 0 0; color: #596070; font-size: .92rem; }
+
+    /* Pricing Section */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+    .price-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 32px 28px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); transition: .22s ease; position: relative;
+    }
+    .price-card:hover { transform: translateY(-5px); border-color: #d4d0ff; box-shadow: 0 18px 40px rgba(35,31,85,.06); }
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      background: linear-gradient(180deg, #faf9ff 0%, #ffffff 100%);
+      box-shadow: 0 20px 48px rgba(103, 88, 232, 0.1);
+    }
+    .badge {
+      position: absolute; top: -13px; right: 24px;
+      background: var(--accent); color: white; font-size: .72rem; font-weight: 800;
+      letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+    }
+    .price-tier { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .price-amount { margin: 12px 0 6px; font-size: 2.25rem; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
+    .price-amount small { font-size: .88rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+    .price-desc { color: var(--muted); font-size: .9rem; margin: 0 0 22px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .price-list { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 11px; font-size: .92rem; color: #373e4d; }
+    .price-list li { display: flex; align-items: flex-start; gap: 9px; }
+    .price-list li::before { content: "✓"; color: var(--accent); font-weight: 800; }
+
+    /* HR Services & Compliances Section */
+    .hr-section { background: #171a25; color: white; }
+    .hr-section .eyebrow { color: #aaa2ff; }
+    .hr-section .section-head p { color: #b5bac7; }
+    .hr-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 24px 28px; margin-bottom: 28px; border-radius: var(--radius);
+      background: linear-gradient(135deg, #232738, #1c1f2c); border: 1px solid #353947;
+    }
+    .hr-banner strong { display: block; font-size: 1.15rem; color: #ffffff; margin-bottom: 4px; }
+    .hr-banner span { color: #b5bac7; font-size: .92rem; }
+    .hr-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hr-pill {
+      padding: 7px 14px; border-radius: 999px; font-size: .8rem; font-weight: 700;
+      background: rgba(103, 88, 232, 0.2); border: 1px solid rgba(170, 162, 255, 0.35); color: #d5d0ff;
+    }
+    .hr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .hr-card {
+      padding: 27px; border: 1px solid #353947; border-radius: var(--radius); background: #202431;
+      transition: .22s ease;
+    }
+    .hr-card:hover { transform: translateY(-4px); border-color: #6758e8; }
+    .hr-icon {
+      width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px;
+      background: rgba(103, 88, 232, 0.18); color: #b7b0ff; font-size: 1.2rem;
+    }
+    .hr-card h3 { margin: 18px 0 8px; font-size: 1.12rem; color: #ffffff; letter-spacing: -.02em; }
+    .hr-card p { margin: 0; color: #b5bac7; font-size: .92rem; }
+
     .contact { padding-bottom: 96px; }
     .contact-box { display: grid; grid-template-columns: 1fr .9fr; gap: 45px; padding: 42px; border-radius: 28px; background: white; border: 1px solid var(--line); }
     .contact-box h2 { margin: 10px 0; font-size: clamp(2rem,4vw,3rem); line-height: 1.08; letter-spacing: -.055em; }
@@ -138,15 +194,17 @@
     .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
     .reveal.visible { opacity: 1; transform: none; }
-    @media (max-width: 800px) {
+    @media (max-width: 960px) {
       .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 20px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 16px; }
       .nav-links.open { display: flex; }
       .menu-btn { display: inline-block; }
       nav > .btn { display: none; }
+    }
+    @media (max-width: 800px) {
       .hero { padding: 65px 0 50px; }
       .hero-grid, .about-grid, .contact-box { grid-template-columns: 1fr; gap: 35px; }
       .visual { min-height: 350px; }
-      .services-grid { grid-template-columns: repeat(2,1fr); }
+      .services-grid, .pricing-grid, .hr-grid { grid-template-columns: repeat(2,1fr); }
       .about-grid { gap: 25px; }
     }
     @media (max-width: 560px) {
@@ -160,7 +218,7 @@
       .tag-one { right: 10px; top: 42px; }
       .tag-two { left: 10px; bottom: 40px; }
       section { padding: 62px 0; }
-      .services-grid, .process-grid, .work-grid { grid-template-columns: 1fr; }
+      .services-grid, .process-grid, .work-grid, .pricing-grid, .hr-grid { grid-template-columns: 1fr; }
       .work-card:nth-child(3) { grid-column: auto; }
       .about-panel { gap: 9px; }
       .about-stat { padding: 18px; }
@@ -191,7 +249,7 @@
           <a href="#work">Our work</a>
           <a href="#process">Process</a>
           <a href="#pricing">Pricing</a>
-          <a href="#Hr Services & Compliances">Hr Services & Compliances</a>
+          <a href="#hr-services">HR Services & Compliances</a>
           <a href="#contact">Contact</a>
         </div>
         <a class="btn" href="#contact">Let's Connect <span aria-hidden="true">↗</span></a>
@@ -206,12 +264,12 @@
         <div class="reveal">
           <div class="eyebrow">Beyond the Expected</div>
           <h1>From Brainwaves to <span>ProdWave.</span></h1>
-          <p class="hero-copy">Creative marketing and practical IT solutions to help your business look professional, reach more people, and stand out online.</p>
+          <p class="hero-copy">Creative marketing, in-house HR compliances, and practical IT solutions to help your business look professional, stay compliant, and stand out online.</p>
           <div class="hero-actions">
             <a class="btn" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
             <a class="btn secondary" href="#services">Explore services</a>
           </div>
-          <div class="hero-note">Marketing that connects. Design that stands out.</div>
+          <div class="hero-note">Marketing that connects. Operations that deliver on time.</div>
         </div>
         <div class="visual reveal" aria-label="Abstract digital growth illustration">
           <div class="orbit-card">
@@ -229,7 +287,7 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div class="eyebrow">What we do</div>
-          <h2>One partner. Two powerful disciplines.</h2>
+          <h2>One partner. Powerful disciplines.</h2>
           <p>Explore our services for building a clear, consistent, and professional presence for your business.</p>
         </div>
         <div class="services-grid">
@@ -250,14 +308,14 @@
           <h2>We say "no" to volume so we can say "yes" to obsessive quality for every brand we partner with.</h2>
         </div>
         <div class="reveal">
-          <p>Since 2024, our 6-member team in Mira Road has been helping ambitious brands get seen and remembered online. At ProdWave Marketing & IT Solutions, we deliver everything from standout creative and custom websites to full-scale digital marketing and 24/7 IT support in one place.
+          <p>Since 2024, our 6-member team in Mira Road has been helping ambitious brands get seen and remembered online. At ProdWave Marketing & IT Solutions, we deliver everything from standout creative and custom websites to full-scale digital marketing, in-house HR compliances, and 24/7 IT support in one place.
 Unlike big agencies that stretch themselves thin, we strictly limit the number of clients we take on. That means faster turnarounds, direct collaboration, and bespoke solutions engineered around your exact business goals.</p>
-          <p>Our focus is simple: understand what your business needs and showcase it with clear ideas and thoughtful design.</p>
+          <p>Our focus is simple: understand what your business needs and showcase it with clear ideas and thoughtful execution.</p>
           <div class="about-panel">
             <div class="about-stat"><strong>Marketing</strong><span>Promote your business and services</span></div>
             <div class="about-stat"><strong>Creative</strong><span>Build a consistent brand identity</span></div>
-            <div class="about-stat"><strong>Web</strong><span>Showcase your business online</span></div>
-            <div class="about-stat"><strong>IT</strong><span>Explore practical digital solutions</span></div>
+            <div class="about-stat"><strong>Web & IT</strong><span>Showcase & support your business</span></div>
+            <div class="about-stat"><strong>HR & Ops</strong><span>Self-hosted & manually tracked</span></div>
           </div>
         </div>
       </div>
@@ -268,11 +326,11 @@ Unlike big agencies that stretch themselves thin, we strictly limit the number o
         <div class="section-head reveal">
           <div class="eyebrow">Why ProdWave</div>
           <h2>Everything your brand needs to show up well.</h2>
-          <p>A straightforward approach to marketing, design, websites, and IT solutions.</p>
+          <p>A straightforward approach to marketing, design, websites, HR compliances, and IT solutions.</p>
         </div>
         <div class="process-grid">
           <article class="step reveal"><div class="step-num">01</div><h3>Creative approach</h3><p>Fresh ideas and clean visuals that help your business make a strong impression.</p></article>
-          <article class="step reveal"><div class="step-num">02</div><h3>Services in one place</h3><p>Marketing, design, website creation, and IT solutions under one roof.</p></article>
+          <article class="step reveal"><div class="step-num">02</div><h3>Services in one place</h3><p>Marketing, design, website creation, HR compliances, and IT solutions under one roof.</p></article>
           <article class="step reveal"><div class="step-num">03</div><h3>Made for your brand</h3><p>Content and digital solutions shaped around your business identity.</p></article>
           <article class="step reveal"><div class="step-num">04</div><h3>Total Digital Dominance</h3><p>A unified approach to your online presence, combining high-converting websites with targeted digital marketing.</p></article>
           <article class="step reveal"><div class="step-num">05</div><h3>Always-On Tech Support</h3><p>24/7 service requests and proactive IT support so your business stays secure, fast, and online without interruption.</p></article>
@@ -296,6 +354,111 @@ Unlike big agencies that stretch themselves thin, we strictly limit the number o
       </div>
     </section>
 
+    <!-- PRICING SECTION -->
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">Transparent Pricing</div>
+          <h2>Flexible plans tailored to your stage of growth.</h2>
+          <p>Choose a structured package or reach out for a custom scope across marketing, web, IT, and HR operations.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card reveal">
+            <div>
+              <div class="price-tier">Starter</div>
+              <div class="price-amount">Essential <small>/ project or monthly</small></div>
+              <p class="price-desc">Ideal for emerging businesses establishing a clean, credible online presence.</p>
+              <ul class="price-list">
+                <li>Social Media Management (Up to 12 posts/mo)</li>
+                <li>Custom Brand & Promotional Creatives</li>
+                <li>Foundational On-Page SEO Setup</li>
+                <li>Dedicated Direct Team Support</li>
+                <li>Monthly Performance Summary</li>
+              </ul>
+            </div>
+            <a class="btn secondary" href="#contact">Request Starter Quote</a>
+          </article>
+
+          <article class="price-card featured reveal">
+            <div class="badge">Most Popular</div>
+            <div>
+              <div class="price-tier">Growth</div>
+              <div class="price-amount">Digital Dominance <small>/ monthly</small></div>
+              <p class="price-desc">Complete marketing, web presence, and priority IT support under one roof.</p>
+              <ul class="price-list">
+                <li>Full-Scale Social Media & Ad Campaigns</li>
+                <li>Responsive Business Website Design & Maintenance</li>
+                <li>Ongoing Local & Technical SEO</li>
+                <li>24/7 Proactive IT Support & Troubleshooting</li>
+                <li>Bi-Weekly Strategy & Milestone Check-ins</li>
+              </ul>
+            </div>
+            <a class="btn" href="#contact">Get Started <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="price-card reveal">
+            <div>
+              <div class="price-tier">Enterprise & Ops</div>
+              <div class="price-amount">Custom Suite <small>/ tailored</small></div>
+              <p class="price-desc">End-to-end digital marketing, custom IT infrastructure, and in-house HR compliances.</p>
+              <ul class="price-list">
+                <li>Bespoke Web Applications & IT Solutions</li>
+                <li>Dedicated Self-Hosted HR & Compliance Management</li>
+                <li>Manual Project & Statutory Milestone Tracking</li>
+                <li>Multi-Channel Performance Marketing</li>
+                <li>Priority SLA & Direct Leadership Access</li>
+              </ul>
+            </div>
+            <a class="btn secondary" href="#contact">Book a Consultation</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HR SERVICES & COMPLIANCES SECTION -->
+    <section class="hr-section" id="hr-services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">HR Services & Compliances</div>
+          <h2>Self-hosted. 100% in-house. Delivered right on time.</h2>
+          <p>We maintain a completely self-hosted, in-house HR infrastructure—meaning your workforce data stays private, every project is tracked manually by dedicated specialists, and every compliance deadline is met without fail.</p>
+        </div>
+
+        <div class="hr-banner reveal">
+          <div>
+            <strong>Zero Third-Party Outsourcing. Total Accountability.</strong>
+            <span>Because our HR systems are self-hosted and run entirely in-house, nothing slips through automated cracks.</span>
+          </div>
+          <div class="hr-pills">
+            <span class="hr-pill">Self-Hosted Infrastructure</span>
+            <span class="hr-pill">100% In-House Team</span>
+            <span class="hr-pill">Manual Project Tracking</span>
+            <span class="hr-pill">On-Time Guarantee</span>
+          </div>
+        </div>
+
+        <div class="hr-grid">
+          <article class="hr-card reveal">
+            <div class="hr-icon">⛨</div>
+            <h3>Self-Hosted & In-House HR</h3>
+            <p>All HR workflows, employee records, and operational tools are hosted and maintained internally by our team—ensuring strict data privacy, zero third-party leakage, and direct control.</p>
+          </article>
+
+          <article class="hr-card reveal">
+            <div class="hr-icon">✎</div>
+            <h3>Manual Project & Milestone Tracking</h3>
+            <p>Instead of relying on blind automated alerts, our specialists manually log, audit, and track every HR project and filing stage by hand for complete accuracy.</p>
+          </article>
+
+          <article class="hr-card reveal">
+            <div class="hr-icon">⏱</div>
+            <h3>On-Time Statutory Compliances</h3>
+            <p>From payroll registers and onboarding documentation to statutory filings and labor law compliances, our disciplined manual oversight ensures every deadline is met on schedule.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="wrap">
         <div class="contact-box reveal">
@@ -303,7 +466,7 @@ Unlike big agencies that stretch themselves thin, we strictly limit the number o
             <div class="eyebrow">Let's build something</div>
             <h2>Your next chapter starts with a conversation.</h2>
             <p>Tell us what you're working on. We'll help you explore a practical way forward.</p>
-            <a class="btn" id="emailCta" href="mailto:your-email@example.com?subject=Project%20enquiry">Get in touch <span aria-hidden="true">↗</span></a>
+            <a class="btn" id="emailCta" href="mailto:queries.prodwave.lbpvtltd@gmail.com?subject=Project%20enquiry">Get in touch <span aria-hidden="true">↗</span></a>
           </div>
           <div class="contact-links">
             <!-- Update the email address and WhatsApp link with your official business contact details. -->
