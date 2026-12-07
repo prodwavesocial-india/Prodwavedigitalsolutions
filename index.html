@@ -19,7 +19,6 @@
       --radius: 20px;
       --max: 1120px;
     }
-  
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -39,6 +38,12 @@
     }
     nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.7px; font-size: 1.2rem; }
+    .company-logo {
+      height: 38px;
+      width: auto;
+      border-radius: 10px;
+      object-fit: contain;
+    }
     .brand-mark {
       width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px;
       color: white; background: var(--accent); font-size: 1rem; font-weight: 900;
@@ -173,7 +178,11 @@
     <div class="wrap">
       <nav aria-label="Main navigation">
         <a class="brand" href="#home" aria-label="ProdWave home">
-    
+          <img
+            class="company-logo"
+            src="https://user51402.na.imgto.link/public/20261104/81c692018561d0d67ab47b64-whatsapp-image-2026-11-04-at-12-36-13-pm.avif"
+            alt="Prodwave Logo"
+          >
           <span>prodwave<small>MARKETING & IT SOLUTIONS</small></span>
         </a>
         <div class="nav-links" id="navLinks">
@@ -181,8 +190,8 @@
           <a href="#about">About</a>
           <a href="#work">Our work</a>
           <a href="#process">Process</a>
-           <a href="#pricing">Pricing</a>
-           <a href="#Hr Services & Compliances">Hr Services & Compliances</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#Hr Services & Compliances">Hr Services & Compliances</a>
           <a href="#contact">Contact</a>
         </div>
         <a class="btn" href="#contact">Let's Connect <span aria-hidden="true">↗</span></a>
@@ -265,12 +274,9 @@ Unlike big agencies that stretch themselves thin, we strictly limit the number o
           <article class="step reveal"><div class="step-num">01</div><h3>Creative approach</h3><p>Fresh ideas and clean visuals that help your business make a strong impression.</p></article>
           <article class="step reveal"><div class="step-num">02</div><h3>Services in one place</h3><p>Marketing, design, website creation, and IT solutions under one roof.</p></article>
           <article class="step reveal"><div class="step-num">03</div><h3>Made for your brand</h3><p>Content and digital solutions shaped around your business identity.</p></article>
-        <article class="step reveal"><div class="step-num">04</div><h3>Total Digital Dominance</h3><p>A unified approach to your online presence, combining high-converting websites with targeted digital marketing.</p></article>
- <article class="step reveal"><div class="step-num">05</div><h3>Always-On Tech Support</h3><p>24/7 service requests and proactive IT support so your business stays secure, fast, and online without interruption.</p></article>
-         <article class="step reveal"><div class="step-num">06</div><h3>Scalable Solutions</h3><p>Future-ready technology and agile marketing strategies built to grow alongside your business.</p></article>
-
-          
-
+          <article class="step reveal"><div class="step-num">04</div><h3>Total Digital Dominance</h3><p>A unified approach to your online presence, combining high-converting websites with targeted digital marketing.</p></article>
+          <article class="step reveal"><div class="step-num">05</div><h3>Always-On Tech Support</h3><p>24/7 service requests and proactive IT support so your business stays secure, fast, and online without interruption.</p></article>
+          <article class="step reveal"><div class="step-num">06</div><h3>Scalable Solutions</h3><p>Future-ready technology and agile marketing strategies built to grow alongside your business.</p></article>
         </div>
       </div>
     </section>
@@ -304,7 +310,7 @@ Unlike big agencies that stretch themselves thin, we strictly limit the number o
             <a class="contact-link" href="mailto:queries.prodwave.lbpvtltd@gmail.com"><small>Email</small><strong>queries.prodwave.lbpvtltd@gmail.com</strong></a>
             <a class="contact-link" href="https://wa.me/" target="_blank" rel="noopener"><small>WhatsApp</small><strong>Coming Soon!</strong></a>
             <div class="contact-link"><small>Our Sister Businesses </small><strong>ProdWave Marketing & IT Solutions</strong></div>
-             <div class="contact-link"><strong>LensBlaze Digital Creatives </strong></div>
+            <div class="contact-link"><strong>LensBlaze Digital Creatives </strong></div>
           </div>
         </div>
       </div>
@@ -314,7 +320,7 @@ Unlike big agencies that stretch themselves thin, we strictly limit the number o
   <footer>
     <div class="wrap footer-row">
       <span>© <span id="year"></span> ProdWave Marketing & IT Solutions. All rights reserved.</span>
-      <span>Powered By LensBLaze Digital Creatives  </span>
+      <span>Powered By LensBLaze Digital Creatives </span>
     </div>
   </footer>
 
