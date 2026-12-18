@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-positive: var(--positive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Stitch pw ui architectural surface tokens */
+  --color-hero-surface: var(--hero-surface);
+  --color-navy-surface: var(--navy-surface);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-navy-muted: var(--navy-muted);
+  --color-navy-border: var(--navy-border);
+  --color-slate-surface: var(--slate-surface);
+  --color-slate-foreground: var(--slate-foreground);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+}
+
+:root {
+  /* Conscellence / pw ui Stitch Design System mapped to shadcn semantic tokens */
+  --background: #ffffff;
+  --foreground: #151b2b;
+  --card: #ffffff;
+  --card-foreground: #151b2b;
+  --popover: #ffffff;
+  --popover-foreground: #151b2b;
+
+  --primary: #0b3bff;
+  --primary-hover: #0029c6;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f4f6fa;
+  --secondary-foreground: #151b2b;
+  --muted: #f4f6fa;
+  --muted-foreground: #444657;
+  --accent: #eaedff;
+  --accent-foreground: #0029c6;
+  --destructive: #ba1a1a;
+  --positive: #16a34a;
+
+  --border: #d4d9e6;
+  --input: #d4d9e6;
+  --ring: rgb(11 59 255 / 0.35);
+
+  --hero-surface: #e4e9f2;
+  --navy-surface: #0b1120;
+  --navy-foreground: #ffffff;
+  --navy-muted: #c4c5da;
+  --navy-border: #2a3040;
+  --slate-surface: #586478;
+  --slate-foreground: #ffffff;
+
+  --radius: 1rem;
+}
+
+/* Deep obsidian navy token scope for dark Stitch sections */
+.surface-navy {
+  --background: #0b1120;
+  --foreground: #ffffff;
+  --card: #11182b;
+  --card-foreground: #ffffff;
+  --popover: #11182b;
+  --popover-foreground: #ffffff;
+
+  --primary: #0b3bff;
+  --primary-hover: #0029c6;
+  --primary-foreground: #ffffff;
+
+  --secondary: #191f2f;
+  --secondary-foreground: #dde2f8;
+  --muted: #191f2f;
+  --muted-foreground: #c4c5da;
+  --accent: #242a3a;
+  --accent-foreground: #ffffff;
+  --positive: #4ade80;
+
+  --border: #2a3040;
+  --input: #2a3040;
+  --ring: rgb(187 195 255 / 0.45);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: enter-rise 250ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-enter {
+    animation: none;
+  }
+}
