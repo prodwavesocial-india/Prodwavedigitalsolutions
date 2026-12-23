@@ -18,6 +18,16 @@ h1{margin:18px 0;font-size:clamp(2.8rem,6vw,5.2rem);line-height:1.02;letter-spac
 .visual{min-height:410px;position:relative;display:grid;place-items:center;overflow:hidden;border:1px solid #e8e6fb;border-radius:30px;background:radial-gradient(circle at 70% 25%,#e2deff,transparent 38%),linear-gradient(145deg,#f0efff,#fff 65%)}.visual:before,.visual:after{content:"";position:absolute;border:1px solid #d8d3ff;border-radius:50%}.visual:before{width:330px;height:330px}.visual:after{width:245px;height:245px}
 .stat-card{z-index:1;width:220px;padding:22px;border:1px solid white;border-radius:22px;background:#ffffffeb;box-shadow:0 22px 65px #362f781f;transform:rotate(-5deg)}.stat-card small{color:var(--muted)}.stat-card strong{display:block;margin:8px 0 14px;font-size:1.6rem}.bars{height:65px;display:flex;align-items:end;gap:7px}.bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(#9187ff,#6556e7)}.bars i:nth-child(1){height:35%}.bars i:nth-child(2){height:55%}.bars i:nth-child(3){height:44%}.bars i:nth-child(4){height:75%}.bars i:nth-child(5){height:62%}.bars i:nth-child(6){height:100%}
 .tag{position:absolute;padding:12px 16px;border-radius:14px;background:white;box-shadow:0 12px 35px #332b6818;font-size:.84rem;font-weight:700}.tag.top{top:65px;right:22px;transform:rotate(5deg)}.tag.bottom{bottom:62px;left:20px;transform:rotate(-5deg)}
+
+/* Anniversary marquee in the top header */
+.anniversary-marquee{overflow:hidden;background:#171a25;color:#fff;padding:10px 0}
+.marquee-track{display:flex;width:max-content;animation:anniversary-scroll 34s linear infinite}
+.marquee-group{display:flex;align-items:center;flex:none;padding-right:56px;white-space:nowrap}
+.marquee-group span{font-size:clamp(.76rem,1.35vw,.94rem);font-weight:800;letter-spacing:.09em}
+.anniversary-marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes anniversary-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none;transform:none}.marquee-group[aria-hidden="true"]{display:none}}
+
 section{padding:78px 0}.section-head{max-width:660px;margin-bottom:36px}.section-head h2,.contact h2{margin:10px 0 12px;font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;letter-spacing:-.055em}.section-head p,.contact p{margin:0;color:var(--muted)}
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{min-height:205px;padding:26px;border:1px solid var(--line);border-radius:19px;background:white;transition:.2s}.service:hover{transform:translateY(-4px);border-color:#d4d0ff;box-shadow:0 18px 40px #231f550f}.ico{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--soft);color:var(--purple);font-size:1.25rem}.service h3{margin:18px 0 7px;font-size:1.1rem}.service p{margin:0;color:var(--muted);font-size:.92rem}
 .about{background:#171a25;color:white}.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:65px;align-items:center}.about .eyebrow{color:#aaa2ff}.about h2{font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.08;letter-spacing:-.055em}.about p{color:#b5bac7}.about-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.about-item{padding:19px;border:1px solid #353947;border-radius:16px;background:#202431}.about-item strong{display:block;color:#c5c0ff}.about-item span{color:#b5bac7;font-size:.88rem}
@@ -32,7 +42,13 @@ footer{padding:24px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 </style>
 </head>
 <body>
-<header class="nav-shell"><div class="wrap"><nav aria-label="Main navigation">
+<header class="nav-shell">
+<div class="anniversary-marquee" role="region" aria-label="Six years in motion">
+<div class="marquee-track">
+<div class="marquee-group"><span>SIX YEARS IN MOTION. MORE IDEAS. MORE POSSIBILITIES. MORE REASONS TO KEEP MOVING FORWARD.</span></div>
+<div class="marquee-group" aria-hidden="true"><span>SIX YEARS IN MOTION. MORE IDEAS. MORE POSSIBILITIES. MORE REASONS TO KEEP MOVING FORWARD.</span></div>
+</div></div>
+<div class="wrap"><nav aria-label="Main navigation">
 <a class="brand" href="#home"><img class="brand-logo" src="https://instasize.com/api/image/97242c535f1873b066815285860478cd8b53e50d7815844e4fc77e6991f047dc.png" alt="ProdWave logo"><span>prodwave<small>MARKETING &amp; IT SOLUTIONS</small></span></a>
 <div class="nav-links" id="navLinks"><a href="#services">Services</a><a href="#about">About</a><a href="#showcase">Showcase</a><a href="#why">Why ProdWave</a><a href="#contact">Contact</a></div>
 <a class="btn" href="#contact">Let's talk ↗</a><button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
